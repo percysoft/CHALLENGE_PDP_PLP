@@ -1,4 +1,8 @@
-import { IProduct } from "../../PLP/types";
+import { IProduct } from "../../../plp/types";
+
+interface ICardComponent extends IProduct {
+  onClick?: () => void;
+}
 
 export const CardComponent = ({
   image,
@@ -6,10 +10,12 @@ export const CardComponent = ({
   rating,
   price,
   category,
-}: IProduct) => {
+  onClick,
+}: ICardComponent) => {
   return (
     <div
-      className="flex flex-col p-2 m-5 justify-center items-center"
+      onClick={onClick}
+      className="flex flex-col p-2 m-5 justify-center items-center cursor-pointer"
       style={{
         background: "white",
         borderRadius: 10,
@@ -18,7 +24,7 @@ export const CardComponent = ({
     >
       <img src={String(image)} style={{ width: 80, height: 80 }} />
       <div className="flex flex-row">
-        <span className="text-black text-[10px]">{rating.count} / </span>
+        <span className="text-black text-[10px]">{rating.count} /</span>
         <span className="text-black text-[10px]">{rating.rate}</span>
       </div>
       <span className="text-black text-center font-bold text-xl">{title}</span>

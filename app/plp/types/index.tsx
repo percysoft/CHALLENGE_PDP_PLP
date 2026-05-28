@@ -1,4 +1,5 @@
 export interface IProduct {
+  id?: string;
   title: string;
   price: number;
   image: string;
@@ -7,4 +8,5 @@ export interface IProduct {
     count: number;
     rate: number;
   };
+  description?: string;
 }
